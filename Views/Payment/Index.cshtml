@@ -1,0 +1,39 @@
+﻿@model IEnumerable<RentalService.Models.Payment>
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Add Payment</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Rental ID</th>
+            <th>Amount</th>
+            <th>Payment Date</th>
+            <th>Method</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var payment in Model)
+        {
+            <tr>
+                <td>@payment.RentalId</td>
+                <td>@payment.Amount</td>
+                <td>@payment.PaymentDate.ToShortDateString()</td>
+                <td>@payment.Method</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@payment.Id" class="btn btn-primary btn-sm">Edit</a>
+                    <a asp-action="Details" asp-route-id="@payment.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Delete" asp-route-id="@payment.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

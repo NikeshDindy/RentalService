@@ -1,0 +1,30 @@
+﻿@model RentalService.Models.Payment
+@{
+    ViewData["Title"] = "Delete Payment";
+}
+
+<h2>Delete Payment</h2>
+
+<div class="mb-3">
+    <label>Rental:</label>
+    <span>@Model.Rental.Customer.Name - @Model.Rental.Car.Model</span>
+</div>
+
+<div class="mb-3">
+    <label>Amount:</label>
+    <span>@Model.Amount</span>
+</div>
+
+<div class="mb-3">
+    <label>Payment Date:</label>
+    <span>@Model.PaymentDate.ToShortDateString()</span>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+
